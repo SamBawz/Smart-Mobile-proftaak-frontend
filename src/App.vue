@@ -1,9 +1,3 @@
-<template>
-  <div>
-      <VueSidebarMenuAkahon />
-  </div>
-</template>
-
 <script>
   import VueSidebarMenuAkahon from "vue-sidebar-menu-akahon";
   
@@ -15,3 +9,9 @@
     }
   }
 </script>
+
+<template>
+  <div>
+      <VueSidebarMenuAkahon />
+  </div>
+</template>
