@@ -19,6 +19,19 @@ export default {
 </template>
 
 <style>
+#app {
+  background-color: rgb(229, 229, 229);
+}
+
+h1 {
+  color: black;
+  text-align: center;
+}
+
+:root {
+  background-color: rgb(229, 229, 229);
+}
+
 nav {
   padding: 30px;
   text-decoration: none;

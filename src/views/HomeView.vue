@@ -1,18 +1,18 @@
 <!-- <script>
 // @ is an alias to /src
-import HelloWorld from "@/components/HelloWorld.vue";
+import CarouselPlayer from "@/components/CarouselPlayer.vue";
 
 export default {
   name: "HomeView",
   components: {
-    HelloWorld,
+    CarouselPlayer,
   },
 };
 </script> -->
 
 <template>
   <div class="home">
-    <!-- <HelloWorld msg="Home" /> -->
     <h1>Home</h1>
+    <!-- <HelloWorld msg="Home" /> -->
   </div>
 </template>

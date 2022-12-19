@@ -11,15 +11,9 @@ export default {
 <template>
   <div class="post">
     <h1>Posts</h1>
-
-    <div class="card-post">
-      <CardPost />
-    </div>
+    <CardPost />
+    <CardPost />
+    <CardPost />
+    <CardPost />
   </div>
 </template>
-
-<style>
-.card-post {
-  margin: 20px;
-}
-</style>
