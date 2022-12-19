@@ -13,5 +13,6 @@ export default {
 <template>
   <div class="home">
     <!-- <HelloWorld msg="Home" /> -->
+    <h1>Home</h1>
   </div>
 </template>

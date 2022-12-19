@@ -38,14 +38,14 @@ export default {
               </b-nav-item>
               <b-nav-item @click="hide">
                 <router-link to="/post">
-                  <b-icon icon="book" style="width: 24px; height: 24px">
+                  <b-icon icon="newspaper" style="width: 24px; height: 24px">
                   </b-icon>
                   Posts
                 </router-link>
               </b-nav-item>
               <b-nav-item @click="hide">
                 <router-link to="/about">
-                  <b-icon icon="book" style="width: 24px; height: 24px">
+                  <b-icon icon="person" style="width: 24px; height: 24px">
                   </b-icon>
                   About
                 </router-link>
