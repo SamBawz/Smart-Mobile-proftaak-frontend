@@ -1,4 +1,4 @@
-<script>
+<!-- <script>
 // @ is an alias to /src
 import HelloWorld from "@/components/HelloWorld.vue";
 
@@ -8,10 +8,10 @@ export default {
     HelloWorld,
   },
 };
-</script>
+</script> -->
 
 <template>
   <div class="home">
-    <HelloWorld msg="Home" />
+    <!-- <HelloWorld msg="Home" /> -->
   </div>
 </template>
