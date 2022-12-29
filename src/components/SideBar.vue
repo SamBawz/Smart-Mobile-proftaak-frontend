@@ -1,4 +1,4 @@
-<script>
+<!-- <script>
 export default {
   data() {
     return {
@@ -6,7 +6,7 @@ export default {
     };
   },
 };
-</script>
+</script> -->
 
 <template>
   <div>
@@ -14,9 +14,9 @@ export default {
       id="sidebar-no-header"
       aria-labelledby="sidebar-no-header-title"
       no-header
-      :bg-variant="variant"
+      bg-variant="dark"
       text-variant="light"
-      :backdrop-variant="varient"
+      backdrop-variant="dark"
       backdrop
       shadow
     >
