@@ -1,50 +1,18 @@
 <script>
-import NavBar from "./components/NavBar.vue";
-import SideBar from "./components/SideBar.vue";
+import VueSidebarMenuAkahon from "vue-sidebar-menu-akahon";
 
 export default {
-  components: {
-    NavBar,
-    SideBar,
+  name: "SideBar.vue",
+  components: { VueSidebarMenuAkahon },
+  data() {
+    return {};
   },
 };
 </script>
 
 <template>
   <div id="app">
-    <NavBar />
-    <SideBar />
+    <VueSidebarMenuAkahon />
     <router-view />
   </div>
 </template>
-
-<style>
-#app {
-  background-color: rgb(229, 229, 229);
-}
-
-h1 {
-  color: black;
-  text-align: center;
-}
-
-:root {
-  background-color: rgb(229, 229, 229);
-}
-
-nav {
-  padding: 30px;
-  text-decoration: none;
-}
-
-nav a {
-  font-weight: bold;
-  color: grey;
-  text-decoration: none;
-}
-
-nav a.router-link-exact-active {
-  color: white;
-  text-decoration: none;
-}
-</style>
