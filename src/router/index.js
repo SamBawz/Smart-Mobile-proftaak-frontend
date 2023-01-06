@@ -3,6 +3,7 @@ import Home from "../views/Home.vue";
 import Explore from "../views/Explore.vue";
 import Chats from "../views/Chats.vue";
 import Posts from "../views/Posts.vue";
+import Settings from "../views/Settings.vue";
 
 const router = createRouter({
   history: createWebHistory(),
@@ -22,6 +23,10 @@ const router = createRouter({
     {
       path: "/chats",
       component: Chats,
+    },
+    {
+      path: "/settings",
+      component: Settings,
     },
   ],
 });

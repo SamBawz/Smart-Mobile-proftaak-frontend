@@ -1,16 +1,13 @@
-<template>
-  <div class="app">
-    <!-- Sidebar -->
-    <Sidebar />
-
-    <!-- Content -->
-    <router-view />
-  </div>
-</template>
-
 <script setup>
 import Sidebar from "./components/Sidebar.vue";
 </script>
+
+<template>
+  <div class="app">
+    <Sidebar />
+    <router-view />
+  </div>
+</template>
 
 <style lang="scss">
 :root {
