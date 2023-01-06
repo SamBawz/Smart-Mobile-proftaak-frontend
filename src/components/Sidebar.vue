@@ -58,7 +58,7 @@ aside {
 	display: flex;
 	flex-direction: column;
 
-	background-color: var(--dark);
+	background-color: black;
 	color: var(--light);
 
 	width: calc(2rem + 32px);
@@ -99,7 +99,7 @@ aside {
 			
 			&:hover {
 				.material-icons {
-					color: var(--primary);
+					color: rgb(139, 56, 56);
 					transform: translateX(0.5rem);
 				}
 			}
@@ -140,19 +140,19 @@ aside {
 			}
 
 			&:hover {
-				background-color: var(--dark-alt);
+				background-color: rgb(139, 56, 56);
 
 				.material-icons, .text {
-					color: var(--primary);
+					color: white;
 				}
 			}
 
 			&.router-link-exact-active {
-				background-color: var(--dark-alt);
-				border-right: 5px solid var(--primary);
+				background-color: rgb(139, 56, 56);
+				border-right: 5px solid white;
 
 				.material-icons, .text {
-					color: var(--primary);
+					color: white;
 				}
 			}
 		}
