@@ -58,7 +58,7 @@ aside {
   display: flex;
   flex-direction: column;
 
-  background-color: black;
+  background-color: rgb(138, 58, 58);
   color: var(--light);
 
   width: calc(2rem + 32px);
@@ -99,7 +99,7 @@ aside {
 
       &:hover {
         .material-icons {
-          color: rgb(139, 56, 56);
+          color: rgb(139, 31, 31);
           transform: translateX(0.5rem);
         }
       }
@@ -141,7 +141,7 @@ aside {
       }
 
       &:hover {
-        background-color: rgb(139, 56, 56);
+        background-color: rgb(139, 31, 31);
 
         .material-icons,
         .text {
@@ -150,8 +150,8 @@ aside {
       }
 
       &.router-link-exact-active {
-        background-color: rgb(139, 56, 56);
-        border-right: 5px solid pink;
+        background-color:rgb(139, 31, 31);
+        border-right: 5px solid white;
 
         .material-icons,
         .text {
