@@ -25,10 +25,6 @@ const ToggleMenu = () => {
     <h3>Menu</h3>
     <div class="menu">
       <router-link to="/" class="button">
-        <span class="material-icons">home</span>
-        <span class="text">Home</span>
-      </router-link>
-      <router-link to="/explore" class="button">
         <span class="material-icons">explore</span>
         <span class="text">Explore</span>
       </router-link>
