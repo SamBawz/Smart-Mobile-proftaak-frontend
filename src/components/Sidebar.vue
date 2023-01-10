@@ -30,7 +30,7 @@ const ToggleMenu = () => {
       </router-link>
       <router-link to="/posts" class="button">
         <span class="material-icons">newspaper</span>
-        <span class="text">Posts</span>
+        <span class="text">News</span>
       </router-link>
       <router-link to="/chats" class="button">
         <span class="material-icons">chat</span>

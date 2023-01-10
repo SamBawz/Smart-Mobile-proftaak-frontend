@@ -10,7 +10,7 @@ export default {
 
 <template>
   <main id="posts">
-    <h1>Posts</h1>
+    <h1>News</h1>
     <GetAllPosts />
   </main>
 </template>
