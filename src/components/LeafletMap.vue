@@ -8,7 +8,7 @@ import L from "leaflet"
 export default {
     name: "LeafletMap",
     props: {
-
+        
     },
     data() {
         return {
@@ -17,34 +17,28 @@ export default {
     },
     mounted() {
         this.map = L.map("map", {
-            zoomControl: true,
-            zoom: 1,
-            zoomAnimation: true,
-            fadeAnimation: true,
-            markerZoomAnimation: true,
+            zoomControl: false,
         }).setView([20, 0], 3);
 
         L.tileLayer(
-            "https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}",
+            "https://api.mapbox.com/styles/v1/mapbox/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}",
             {
-                noWrap: true,
-                bounds: [
-                    [-90, -180],
-                    [90, 180],
-                ],
+                noWrap: false,
                 maxZoom: 13,
                 minZoom: 2,
-                id: "nitrocat22/cl8489bcw00ja14mprjuvc9pm",
+                id: "dark-v11",
                 TileSize: 512,
-                accessToken: process.env.VUE_APP_MAPBOX_APIKEY,
+                accessToken: "pk.eyJ1Ijoibml0cm9jYXQyMiIsImEiOiJjbGNxN3UyZzMwMTEzM3ZwM2dvc3dodDgyIn0.0I1RpTyggakdU5QIWrMcTA",
             }
         )
             .addTo(this.map);
-
     }
 }
 </script>
 
 <style scoped>
-
+#map {
+    width: 50vw;
+    height: 50vh;
+}
 </style>
