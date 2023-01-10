@@ -9,7 +9,7 @@ export default {
   methods: {
     getData() {
       this.axios.get("http://localhost:23498/api/posts").then((result) => {
-        console.warn(result);
+        // console.warn(result);
         this.posts = result.data;
       });
     },
