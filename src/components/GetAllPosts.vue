@@ -1,9 +1,4 @@
 <script>
-// import {createApp} from "vue";
-// import axios from "axios";
-// import VueAxios from "vue-axios";
-// createApp.use(VueAxios, axios)
-
 export default {
   name: "Posts",
   data() {
@@ -19,9 +14,11 @@ export default {
       });
     },
     deletePost(id) {
-      this.axios.delete("http://localhost:23498/api/posts/" + id).then(() => {
-        this.getData();
-      });
+      if (confirm("Do you really want to delete this post?")) {
+        this.axios.delete("http://localhost:23498/api/posts/" + id).then(() => {
+          this.getData();
+        });
+      }
     },
   },
   mounted() {
@@ -44,7 +41,7 @@ export default {
           >
         </p>
         <a href="#" class="card-link">Update</a>
-        <a href="#" class="card-link" v-on:click="deletePost(post.postId)"
+        <a href="#" class="card-link text-danger" v-on:click="deletePost(post.postId)"
           >Delete</a
         >
       </div>
