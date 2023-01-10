@@ -1,13 +1,16 @@
 <template>
-  <main id="explore">
-    <h1>Explore</h1>
-    <img src="../assets/maps.png" />
-  </main>
+  <div>
+    <LeafletMap/>
+  </div>
 </template>
-
-<style>
-img {
-  height: 550px;
-  width: 1000px;
+<script>
+import LeafletMap from "../components/LeafletMap.vue"
+export default {
+  components: {
+    LeafletMap,
+  },
 }
+</script>
+<style scoped>
+  
 </style>
