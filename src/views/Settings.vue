@@ -26,14 +26,14 @@
       <hr />
       <div class="text-left mb-4">
         <div class="d-flex justify-content-between align-items-center">
-          <a>Friend request</a>
+          <a>New post</a>
           <label class="switch">
             <input type="checkbox" />
             <span class="slider round"></span>
           </label>
         </div>
         <div class="d-flex justify-content-between align-items-center">
-          <a>New Scrapbook alert</a>
+          <a>Chat message</a>
           <label class="switch">
             <input type="checkbox" />
             <span class="slider round"></span>
@@ -65,8 +65,8 @@
           }
 
           .profilepicture{
-            width: 34px;
-            height: 34px;
+            width: 70px;
+            height: 70px;
           }
 
           .text-right {
@@ -148,7 +148,17 @@
             .instellingen-nav{
                 position: absolute;
                 top: 2em;
-                right: 2em;    
+                right: 2em; 
+            }
+                @media only screen and (max-width: 600px) {
+
+                  .app {
+                    display: inline;
+                  }
+
+                  .pl-4, .px-4 {
+    padding-left: 5.5rem!important;
+}
             }</style>
 
 
