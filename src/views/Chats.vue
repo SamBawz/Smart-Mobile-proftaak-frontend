@@ -5,7 +5,7 @@
         <div class="person-container">
             <router-link to="/ChatMessages">
             <div class="person">
-              <img class="profilePicture" src="src/assets/sascha.png"/>
+              <img class="profilePicture" src="../../public/img/sascha.png"/>
               <div class="name-container">
                 <div class="name">
                   <p class="timeStamp">4:45 PM</p>
@@ -17,7 +17,7 @@
             </router-link>
           <div class="line"></div>
           <div class="person">
-            <img class="profilePicture" src="src/assets/triss.png"/>
+            <img class="profilePicture" src="../../public/img/triss.png"/>
             <div class="name-container">
               <div class="name">
                 <p class="timeStamp">4:31 PM</p>
@@ -30,7 +30,7 @@ done_all
           </div>
           <div class="line"></div>
           <div class="person">
-            <img class="profilePicture" src="src/assets/bob.png"/>
+            <img class="profilePicture" src="../../public/img/bob.png"/>
             <div class="name-container">
               <div class="name">
                 <p class="timeStamp">4:05 PM</p>
@@ -41,7 +41,7 @@ done_all
           </div>
           <div class="line"></div>
           <div class="person">
-            <img class="profilePicture" src="src/assets/manuel.png"/>
+            <img class="profilePicture" src="../../public/img/manuel.png"/>
             <div class="name-container">
               <div class="name">
                 <p class="timeStamp">11:05 PM</p>
@@ -54,7 +54,7 @@ done_all
           </div>
           <div class="line"></div>
           <div class="person">
-            <img class="profilePicture" src="src/assets/eveline.png"/>
+            <img class="profilePicture" src="../../public/img/eveline.png"/>
             <div class="name-container">
               <div class="name">
                 <p class="timeStamp">9:34 PM</p>
@@ -65,7 +65,7 @@ done_all
           </div>
           <div class="line"></div>
           <div class="person">
-            <img class="profilePicture" src="src/assets/jodie.png"/>
+            <img class="profilePicture" src="../../public/img/jodie.png"/>
             <div class="name-container">
               <div class="name">
                 <p class="timeStamp">yesterday</p>

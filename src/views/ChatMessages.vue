@@ -12,7 +12,7 @@
         <h1>Sascha</h1>
       </div>
       <div class="profile-picture push">
-        <img class="profilePicture" src="src/assets/sascha.png"/>
+        <img class="profilePicture" src="../../public/img/sascha.png"/>
       </div>
     </div>
 

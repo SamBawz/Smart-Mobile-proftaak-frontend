@@ -3,8 +3,8 @@
       <div class="Content-StartScreen px-4 pt-5">
       <instellingen-nav />
       <div class="text-left mb-5">
-        <img class="profilepicture" src="../assets/profilepicture.png" />
-        <a class="text-right">Amber Koenraadt</a>
+        <img class="profilepicture" src="../../public/img/icon-192x192.png" />
+        <a class="text-right">Frank van Hassel</a>
       </div>
 
       <div class="d-flex align-items-center">
