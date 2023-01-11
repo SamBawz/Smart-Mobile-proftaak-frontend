@@ -27,6 +27,26 @@ import Sidebar from "./components/Sidebar.vue";
   font-family: "Fira sans", sans-serif;
 }
 
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: rgb(177, 64, 64);
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(138, 58, 58);
+}
+
 body {
   background: var(--light);
 }
