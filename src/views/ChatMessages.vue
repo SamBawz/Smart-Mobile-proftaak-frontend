@@ -194,18 +194,24 @@ html {
 .chat-message-form-container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
   margin-top: 45vh;
 }
 
 .chat-message-text {
-  height: 8.5vw;
-  border-radius: 5%/50%;
-  width: 73vw;
+  height: 3vw;
+  border-radius: 50px;
+  width: 75vw;
   border-style: none;
   box-shadow: 0px 0px 18px 4px #00000014;
   margin-left: .5vw;
-  font-family: Montserrat-Regular;
+  font-family: Montserrat-Regular, sans-serif;
+  padding-left: 20px
+}
+
+.mdc-fab__icon{
+  margin-left: -50px;
+  color: gray;
 }
 
 /*.status-dot{*/
