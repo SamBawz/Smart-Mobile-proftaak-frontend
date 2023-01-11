@@ -3,7 +3,7 @@
       <h1>Chats</h1>
       <div class="container">
         <div class="person-container">
-          <a href="chatmessage.html">
+            <router-link to="/ChatMessages">
             <div class="person">
               <img class="profilePicture" src="src/assets/sascha.png"/>
               <div class="name-container">
@@ -14,7 +14,7 @@
                 </div>
               </div>
             </div>
-          </a>
+            </router-link>
           <div class="line"></div>
           <div class="person">
             <img class="profilePicture" src="src/assets/triss.png"/>
@@ -88,19 +88,19 @@ html {
 
 @font-face {
   font-family: "Montserrat-Bold";
-  src: url("fonts/Montserrat-Bold.ttf") format("truetype");
+  src: url("src/assets/fonts/Montserrat-Bold.ttf") format("truetype");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Montserrat-Medium";
-  src: url("fonts/Montserrat-Medium.ttf") format("truetype");
+  src: url("src/assets/fonts/Montserrat-Medium.ttf") format("truetype");
   font-display: swap;
 }
 
 @font-face {
   font-family: "Montserrat-Regular";
-  src: url("fonts/Montserrat-Regular.ttf") format("truetype");
+  src: url("src/assets/fonts/Montserrat-Regular.ttf") format("truetype");
   font-display: swap;
 }
 
@@ -128,22 +128,6 @@ html {
 
 ::selection {
   background: var(--mdc-theme-surface);
-}
-
-body {
-  height: 100%;
-  width: 100%;
-  padding: 0;
-  margin: 0;
-  scroll-behavior: smooth;
-  /* background: var(--colors-background-light); */
-  background-size: cover;
-  font-family: var(--fonts-normal-text);
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--colors-text-light);
-  cursor: default;
-  background-color: #ffffff;
 }
 
 a {
@@ -249,107 +233,6 @@ a {
 .timeStamp {
   float: right;
   margin-left: 20vw;
-}
-
-/* End chat section*/
-
-/* Begin Chat Message section */
-.header-container {
-  display: flex;
-  align-items: center;
-  height: 10vh;
-}
-
-#header {
-  width: auto;
-}
-
-.push {
-  margin-left: auto;
-}
-
-.message{
-  display: flex;
-  align-items: flex-start;
-}
-
-.message > .material-icons{
-  font-size: 1rem;
-  margin-left: 4px;
-}
-
-.message-container > .messages-right {
-  display: flex;
-  justify-content: right;
-}
-
-.message-container > .messages-left {
-  display: flex;
-  justify-content: left;
-}
-
-.chatmessage-title {
-  display: flex;
-  align-items: center;
-  font-family: Montserrat-Bold;
-  color: var(--mdc-theme-primary);
-  font-size: 1.2em;
-  padding: 0;
-  margin-left: 40px;
-  margin-bottom: 5px;
-  height: 9vh;
-}
-
-.chatmessage-title h1 {
-  padding: 0;
-  margin: 0;
-}
-
-.message-container .message-right {
-  background-color: var(--mdc-theme-primary);
-  color: var(--mdc-theme-on-primary);
-  border-radius: .5rem;
-  padding: 0 .5rem 0 .5rem;
-  margin: .2rem 0 .2rem 0;
-}
-
-.message-container .message-left {
-  background-color: var(--text-field-color-alt);
-  color: var(--mdc-theme-on-primary);
-  border-radius: .5rem;
-  padding: 0 .5rem 0 .5rem;
-  margin: .2rem 0 .2rem 0;
-}
-
-.message-container .message {
-  display: flex;
-  align-items: center;
-}
-
-.chat-message-form-container {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 45vh;
-}
-
-.chat-message-text {
-  height: 8.5vw;
-  border-radius: 5%/50%;
-  width: 73vw;
-  border-style: none;
-  box-shadow: 0px 0px 18px 4px #00000014;
-  margin-left: .5vw;
-  font-family: Montserrat-Regular;
-}
-
-.send-button {
-  border-radius: 50%;
-  width: 11vw;
-  height: 11vw;
-  border-style: none;
-  background-color: var(--mdc-theme-primary);
-  margin-top: auto;
 }
 
 /*.status-dot{*/
