@@ -5,7 +5,11 @@
       <LeafletMap @markerClick="updateSelectedId" :posts="this.posts" :selectedId="this.selectedId" />
     </div>
     <div id="filterContainer">
-      <h2 @click="this.selectedId = 2">click me</h2>
+      <div v-for="post in this.posts">
+        <div id="miniPostContainer" @click="this.selectedId = post.PostId">
+          <h5>{{ post.PostTitle }}</h5>
+        </div>
+      </div>
     </div>
     <div id="postContainer">
       <div id="post" v-if="this.selectedId > -1">
@@ -115,6 +119,15 @@ export default {
   float: left;
   margin-left: 2.5vw;
   margin-right: 3vw;
+}
+
+#miniPostContainer{
+  background-color: #C39090;
+  border-radius: 20px;
+  height: 5vh;
+  margin-left: 1vw;
+  margin-right: 1vw;
+  margin-top: 1vh;
 }
 
 #postContainer {
