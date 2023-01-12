@@ -20,6 +20,21 @@ export default {
         });
       }
     },
+    createPost() {
+      this.axios
+        .post("http://localhost:23498/api/posts/", {
+          postTitle: "Titel 1",
+          postMessage: "Message 1",
+          postDate: "12/01/2023",
+          postTime: "12:00",
+        })
+        .then(function (response) {
+          console.log(response);
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    },
   },
   mounted() {
     this.getData();
@@ -28,6 +43,7 @@ export default {
 </script>
 
 <template>
+  <button class="text-primary" v-on:click="createPost()">Create post</button>
   <div v-for="post in posts" :key="post.postId" class="post">
     <div class="card">
       <div class="card-body">
@@ -41,7 +57,10 @@ export default {
           >
         </p>
         <a href="#" class="card-link">Update</a>
-        <a href="#" class="card-link text-danger" v-on:click="deletePost(post.postId)"
+        <a
+          href="#"
+          class="card-link text-danger"
+          v-on:click="deletePost(post.postId)"
           >Delete</a
         >
       </div>
@@ -54,5 +73,9 @@ export default {
 .card {
   background-color: rgb(255, 255, 255);
   box-shadow: 10px;
+}
+
+.btn-primary {
+  margin-bottom:20px;
 }
 </style>

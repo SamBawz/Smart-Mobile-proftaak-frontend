@@ -36,11 +36,6 @@ const ToggleMenu = () => {
         <span class="material-icons">chat</span>
         <span class="text">Chats</span>
       </router-link>
-    </div>
-
-    <div class="flex"></div>
-
-    <div class="menu">
       <router-link to="/settings" class="button">
         <span class="material-icons">settings</span>
         <span class="text">Settings</span>
