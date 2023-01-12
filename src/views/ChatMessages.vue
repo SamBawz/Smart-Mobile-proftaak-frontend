@@ -1,5 +1,5 @@
 <template>
-  <div class="container">
+  <div class="messages">
     <div class="header-container">
       <div id="header" class="header">
         <div class="left">
@@ -107,18 +107,6 @@ html {
   background: var(--mdc-theme-surface);
 }
 
-.container {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: visible;
-
-  width: 90%;
-  margin-right: auto;
-  margin-left: auto;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-
 .header-container {
   display: flex;
   align-items: center;
@@ -131,11 +119,6 @@ html {
 
 .push {
   margin-left: auto;
-}
-
-.message{
-  display: flex;
-  align-items: flex-start;
 }
 
 .message > .material-icons{
@@ -214,6 +197,10 @@ html {
   color: gray;
 }
 
+.messages{
+  margin-left: 2vw;
+}
+
 /*.status-dot{*/
 /*    height: 14px;*/
 /*    width: 15px;*/
@@ -228,4 +215,17 @@ html {
 /*.green{*/
 /*    background: #4FB69D;*/
 /*}*/
+
+@media only screen and (max-width: 600px){
+  .messages{
+    margin-left: 17vw;
+    margin-right: 4vw;
+    padding-bottom: 120px;
+    overflow: hidden;
+  }
+
+  .chat-message-text {
+    height: 8vw;
+  }
+}
 </style>
