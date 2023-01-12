@@ -11,6 +11,7 @@ export default {
       this.axios.get("http://localhost:23498/api/posts").then((result) => {
         // console.warn(result);
         this.posts = result.data;
+        console.warn(result)
       });
     },
     deletePost(id) {
@@ -106,18 +107,14 @@ export default {
           </form>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">
-            Close
-          </button>
           <button
             type="button"
             class="btn btn-primary"
             v-on:click="createPost()"
             v-on:submit.prevent="onSubmit"
             data-dismiss="modal"
-            
           >
-            Save
+            Create
           </button>
         </div>
       </div>
