@@ -112,7 +112,7 @@ export default {
               >
               <input
                 type="text"
-                placeholder="Eindhoven"
+                placeholder="location"
                 v-model="location"
                 class="form-control"
                 id="recipient-location"
