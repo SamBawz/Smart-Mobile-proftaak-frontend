@@ -1,5 +1,6 @@
 {
     "short_name": "Proftaak PWA",
+    "gcm_sender_id": "103953800507",
     "name": "Proftaak",
     "icons": [
       {
