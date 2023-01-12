@@ -1,9 +1,9 @@
 <template>
-    <main id="chats">
-      <h1>Chats</h1>
-      <div class="container">
+  <main id="chats">
+    <h1>Chats</h1>
+    <div class="chat-page">
         <div class="person-container">
-            <router-link to="/ChatMessages">
+          <router-link to="/ChatMessages">
             <div class="person">
               <img class="profilePicture" src="src/assets/sascha.png"/>
               <div class="name-container">
@@ -14,7 +14,7 @@
                 </div>
               </div>
             </div>
-            </router-link>
+          </router-link>
           <div class="line"></div>
           <div class="person">
             <img class="profilePicture" src="src/assets/triss.png"/>
@@ -76,8 +76,8 @@ done_all
           </div>
         </div>
       </div>
-    </main>
-  </template>
+  </main>
+</template>
 
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
@@ -135,18 +135,6 @@ a {
   text-decoration: inherit; /* no underline */
 }
 
-.container {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  overflow: visible;
-
-  width: 90%;
-  margin-right: auto;
-  margin-left: auto;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-
 /*chat section*/
 .profilePicture {
   width: 50px;
@@ -163,20 +151,6 @@ a {
 .name {
   width: 70vw;
 }
-
-/*.chat-title {*/
-/*  width: 100%;*/
-/*  display: flex;*/
-/*  text-align: left;*/
-/*  margin-left: 11px;*/
-/*}*/
-
-/*.chat-title > h1 {*/
-/*  font-weight: 700;*/
-/*  font-size: 36px;*/
-/*  margin: 70px 0 26px;*/
-/*  font-family: Montserrat;*/
-/*}*/
 
 .person {
   width: 100%;
@@ -215,8 +189,6 @@ a {
   color: var(--mdc-theme-primary);
   margin-left: 5vw;
   margin-bottom: 1vh;
-  font-family: Montserrat;
-
 }
 
 .name p {
@@ -226,28 +198,12 @@ a {
   text-align: left;
   font-weight: 400;
   font-size: 1rem;
-  font-family: Montserrat;
-
 }
 
 .timeStamp {
   float: right;
-  margin-left: 20vw;
+  margin-right: 10vw;
 }
 
-/*.status-dot{*/
-/*    height: 14px;*/
-/*    width: 15px;*/
-/*    border: 5px solid #FFFFFF;*/
-/*    border-radius: 50%;*/
-/*    z-index: 99;*/
-/*    position: relative;*/
-/*    left: -10px;*/
-/*    bottom: -16px;*/
-/*}*/
-
-/*.green{*/
-/*    background: #4FB69D;*/
-/*}*/
 </style>
   
