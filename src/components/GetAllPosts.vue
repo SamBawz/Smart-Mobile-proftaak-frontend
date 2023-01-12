@@ -31,7 +31,7 @@ export default {
         .post("http://localhost:23498/api/posts/", {
           postTitle: this.title,
           postMessage: this.message,
-          postLocationName: "",
+          postLocationName: this.location,
           postDate: datenow,
           postTime: timenow,
         })
@@ -53,6 +53,7 @@ export default {
 </script>
 
 <template>
+  <!-- Create news posts form -->
   <button
     type="button"
     class="btn btn-primary"
@@ -134,6 +135,7 @@ export default {
     </div>
   </div>
 
+  <!-- Cards -->
   <div v-for="post in posts" :key="post.postId" class="post">
     <div class="card">
       <div class="card-body">
@@ -143,7 +145,7 @@ export default {
         </p>
         <p class="card-text">
           <small class="text-muted"
-            >Last updated {{ post.postDate }} {{ post.postTime }}</small
+            >Last updated {{ post.postDate }} {{ post.postTime }}, {{ post.postLocationName }}</small
           >
         </p>
         <a href="#" class="card-link">Update</a>
