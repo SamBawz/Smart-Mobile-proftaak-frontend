@@ -1,6 +1,253 @@
 <template>
     <main id="chats">
       <h1>Chats</h1>
+      <div class="container">
+        <div class="person-container">
+            <router-link to="/ChatMessages">
+            <div class="person">
+              <img class="profilePicture" src="src/assets/sascha.png"/>
+              <div class="name-container">
+                <div class="name">
+                  <p class="timeStamp">4:45 PM</p>
+                  <h2>Sascha</h2>
+                  <p class="message">Glad I could help you!</p>
+                </div>
+              </div>
+            </div>
+            </router-link>
+          <div class="line"></div>
+          <div class="person">
+            <img class="profilePicture" src="src/assets/triss.png"/>
+            <div class="name-container">
+              <div class="name">
+                <p class="timeStamp">4:31 PM</p>
+                <h2>Triss</h2>
+                <p class="message">Sure go ahead! :)<span class="material-icons">
+done_all
+</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="person">
+            <img class="profilePicture" src="src/assets/bob.png"/>
+            <div class="name-container">
+              <div class="name">
+                <p class="timeStamp">4:05 PM</p>
+                <h2>Bob</h2>
+                <p class="message">Did you finish the report..</p>
+              </div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="person">
+            <img class="profilePicture" src="src/assets/manuel.png"/>
+            <div class="name-container">
+              <div class="name">
+                <p class="timeStamp">11:05 PM</p>
+                <h2>Manuel</h2>
+                <p class="message">Good job!<span class="material-icons">
+done_all
+</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="person">
+            <img class="profilePicture" src="src/assets/eveline.png"/>
+            <div class="name-container">
+              <div class="name">
+                <p class="timeStamp">9:34 PM</p>
+                <h2>Eveline</h2>
+                <p class="message">Thanks for the pictures..</p>
+              </div>
+            </div>
+          </div>
+          <div class="line"></div>
+          <div class="person">
+            <img class="profilePicture" src="src/assets/jodie.png"/>
+            <div class="name-container">
+              <div class="name">
+                <p class="timeStamp">yesterday</p>
+                <h2>Jodie</h2>
+                <p class="message">Very interesting indeed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </main>
   </template>
+
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+
+html {
+  background-color: #ffffff !important;
+}
+
+@font-face {
+  font-family: "Montserrat-Bold";
+  src: url("src/assets/fonts/Montserrat-Bold.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat-Medium";
+  src: url("src/assets/fonts/Montserrat-Medium.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Montserrat-Regular";
+  src: url("src/assets/fonts/Montserrat-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  --colors-background-dark: #2d2d2d;
+  --colors-background-light: #ffff;
+  --colors-text-light: #4c4c4c;
+  --colors-text-highlight: #4c4c4c;
+  --colors-text-dark: #000;
+  --fonts-head-text: Montserrat-Bold;
+  --fonts-normal-text: Montserrat-Medium;
+  --colors-subtext: #949494;
+  --text-field-color-alt: #B3B3B3;
+
+  --mdc-theme-primary: #803f3c !important;
+  /* --mdc-theme-secondary: #029342 !important; */
+  --mdc-theme-on-primary: #ffffff !important;
+  --mdc-theme-surface: #b73f37 !important;
+  --mdc-theme-secondary: #b73f37 !important;
+  --mdc-theme-on-surface: #000000 !important;
+  --mdc-text-field-icon: #4c4c4c !important;
+
+  --footer-icon-color: B3B3B3;
+}
+
+::selection {
+  background: var(--mdc-theme-surface);
+}
+
+a {
+  color: inherit; /* blue colors for links too */
+  text-decoration: inherit; /* no underline */
+}
+
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+
+  width: 90%;
+  margin-right: auto;
+  margin-left: auto;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/*chat section*/
+.profilePicture {
+  width: 50px;
+  height: 50px;
+}
+
+.name-container {
+  height: 100%;
+  width: 80vw;
+  display: flex;
+  align-items: center;
+}
+
+.name {
+  width: 70vw;
+}
+
+/*.chat-title {*/
+/*  width: 100%;*/
+/*  display: flex;*/
+/*  text-align: left;*/
+/*  margin-left: 11px;*/
+/*}*/
+
+/*.chat-title > h1 {*/
+/*  font-weight: 700;*/
+/*  font-size: 36px;*/
+/*  margin: 70px 0 26px;*/
+/*  font-family: Montserrat;*/
+/*}*/
+
+.person {
+  width: 100%;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.person {
+  width: 100%;
+  height: 75px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.person-container {
+  overflow: auto;
+  height: 100vh;
+  white-space: nowrap;
+  margin-left: 10px;
+}
+
+.line {
+  width: 70vw;
+  height: 0;
+  border: 1px solid rgba(102, 106, 112, 0.1);
+}
+
+.name h2 {
+  margin: 0;
+  text-align: left;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--mdc-theme-primary);
+  margin-left: 5vw;
+  margin-bottom: 1vh;
+  font-family: Montserrat;
+
+}
+
+.name p {
+  margin-top: 0;
+  margin-bottom: 0;
+  margin-left: 5vw;
+  text-align: left;
+  font-weight: 400;
+  font-size: 1rem;
+  font-family: Montserrat;
+
+}
+
+.timeStamp {
+  float: right;
+  margin-left: 20vw;
+}
+
+/*.status-dot{*/
+/*    height: 14px;*/
+/*    width: 15px;*/
+/*    border: 5px solid #FFFFFF;*/
+/*    border-radius: 50%;*/
+/*    z-index: 99;*/
+/*    position: relative;*/
+/*    left: -10px;*/
+/*    bottom: -16px;*/
+/*}*/
+
+/*.green{*/
+/*    background: #4FB69D;*/
+/*}*/
+</style>
   
