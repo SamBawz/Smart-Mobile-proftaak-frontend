@@ -11,7 +11,7 @@ export default {
       this.axios.get("http://localhost:23498/api/posts").then((result) => {
         // console.warn(result);
         this.posts = result.data;
-        console.warn(result)
+        console.warn(result);
       });
     },
     deletePost(id) {
@@ -22,22 +22,23 @@ export default {
       }
     },
     createPost() {
-      let test = new Date(Date.now()).toLocaleString().split(",")[0];
+      let datenow = new Date(Date.now()).toLocaleString().split(",")[0];
       let d = new Date();
-      let datetext = d.toTimeString();
-      datetext = datetext.split(" ")[0];
+      let timenow = d.toTimeString();
+      timenow = timenow.split(" ")[0];
 
       this.axios
         .post("http://localhost:23498/api/posts/", {
           postTitle: this.title,
           postMessage: this.message,
-          postDate: test,
-          postTime: datetext,
+          postLocationName: "",
+          postDate: datenow,
+          postTime: timenow,
         })
         .then(function (response) {
           console.log(response);
         })
-        .then(()=> {
+        .then(() => {
           this.getData();
         })
         .catch(function (error) {
@@ -73,7 +74,7 @@ export default {
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">New message</h5>
+          <h5 class="modal-title" id="exampleModalLabel">New post</h5>
           <button
             type="button"
             class="close"
@@ -103,6 +104,18 @@ export default {
                 placeholder="message"
                 v-model="message"
               ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="recipient-location" class="col-form-label"
+                >Location:</label
+              >
+              <input
+                type="text"
+                placeholder="Eindhoven"
+                v-model="location"
+                class="form-control"
+                id="recipient-location"
+              />
             </div>
           </form>
         </div>
