@@ -1,6 +1,22 @@
 <template>
-  <div>
-    <LeafletMap :posts="this.posts"/>
+  <div id="container">
+    <h1>Explore</h1>
+    <div id="mapContainer">
+      <LeafletMap @markerClick="updateSelectedId" :posts="this.posts" :selectedId="this.selectedId" />
+    </div>
+    <div id="filterContainer">
+      <h2 @click="this.selectedId = 2">click me</h2>
+    </div>
+    <div id="postContainer">
+      <div id="post" v-if="this.selectedId > -1">
+        <div v-for="post in this.posts">
+          <h3 id="postTitle" v-if="post.PostId == this.selectedId">{{ post.PostTitle }}</h3>
+          <h3 id="postTitle" v-if="post.PostId == this.selectedId">{{ post.PostMessage }}</h3>
+          <h3 id="postTitle" v-if="post.PostId == this.selectedId">{{ post.PostDate }} - {{ post.PostTime }}</h3>
+        </div>
+      </div>
+      <h2 id="noPostTitle" v-else>No post selected...</h2>
+    </div>
   </div>
 </template>
 
@@ -61,9 +77,80 @@ export default {
       ],
       selectedId: -1
     }
+  },
+  methods: {
+    updateSelectedId(id) {
+      this.selectedId = id;
+    },
   }
 }
 </script>
+
 <style scoped>
+#container {
+  height: 100vh;
+  width: 80vw;
+  margin: 0;
+}
+
+#mapContainer {
+  background: #FFFFFF;
+  box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+  border-radius: 25px;
+  height: 90vh;
+  width: 40vw;
+  margin-top: 5vh;
+  margin-right: 5vw;
+  margin-bottom: 5vh;
+  float: right;
+}
+
+#filterContainer {
+  background: #FFFFFF;
+  box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+  border-radius: 25px;
+  height: 45vh;
+  width: 25vw;
   
+  float: left;
+  margin-left: 2.5vw;
+  margin-right: 3vw;
+}
+
+#postContainer {
+  background: #FFFFFF;
+  box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+  border-radius: 25px;
+  height: 32vh;
+  width: 25vw;
+
+  float: left;
+  margin-left: 2.5vw;
+  margin-top: 2.5vh;
+  margin-right: 3vw;
+}
+
+#postTitle{
+  padding: 10px;
+}
+
+#noPostTitle{
+  font: 11;
+  padding: 10px;
+}
+
+h1 {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 75px;
+  color: #000000;
+
+  float:left;
+  margin-left: 5vw;
+  margin-top: 5vh;
+  margin-right: 15vw;
+  margin-bottom: 2vh;
+}
 </style>

@@ -8,14 +8,51 @@ import L from "leaflet"
 export default {
     name: "LeafletMap",
     props: {
-        posts: []
+        posts: [],
+        selectedId: Number,
     },
     data() {
         return {
             map: null,
+            markers: [],
+        }
+    },
+    methods: {
+        //change marker's icon according to the selected post's id
+        setMarkerIcon(){
+            var defaultIcon = L.icon({
+                iconUrl: "src/assets/WitnessMarker.png",
+                iconSize: [50, 50],
+                iconAnchor: [25, 50],
+            });
+
+            var highlightIcon = L.icon({
+                iconUrl: "src/assets/WitnessMarker.png",
+                iconSize: [200, 200],
+                iconAnchor: [100, 200],
+            });
+
+            this.markers.forEach((item) => {
+                if(item[1].PostId != this.selectedId){
+                    item[0].setIcon(defaultIcon)
+                }
+                else{
+                    item[0].setIcon(highlightIcon);
+                    this.map.setView([item[1].PostLatitude, item[1].PostLongitude]);
+                }
+            });
+        }
+    },
+    //Watch for change in selected post's id
+    watch: { 
+      	selectedId: function() {
+          this.setMarkerIcon()
         }
     },
     mounted() {
+        var that = this;
+
+        //Set up leaflet map
         this.map = L.map("map", {
             zoomControl: false,
             maxBounds: [
@@ -26,6 +63,7 @@ export default {
             ]
         }).setView([52, 5], 7);
 
+        //Set up tilelayer using mapbox
         L.tileLayer(
             "https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}",
             {
@@ -39,42 +77,32 @@ export default {
         )
             .addTo(this.map);
 
-        //Set all post-markers to map
+        //Set all post-markers in list and add to map
         this.posts.forEach((post) => {
 
-            //Create default icon
+            //Create defaultmarker icon
             var defaultIcon = L.icon({
                 iconUrl: "src/assets/WitnessMarker.png",
                 iconSize: [50, 50],
                 iconAnchor: [25, 50],
             });
 
-            //Create big icon
-            var bigIcon = L.icon({
-                iconUrl: "src/assets/WitnessMarker.png",
-                iconSize: [200, 200],
-                iconAnchor: [100, 200],
-            });
-
             //Create marker
             let marker = L
                 .marker([post.PostLatitude, post.PostLongitude], {
                     icon: defaultIcon,
-                })
-                .addTo(this.map);
+                });
 
-            //Increase icon size on hover of marker and update counter
+            //Add marker to marker list with it's post
+            this.markers.push([marker, post]);
+
+            //sent selected post's id to parent
             marker.on("click", function () {
-                marker.setIcon(bigIcon);
-                marker.setZIndexOffset(200);
-                //that.counter = scrapbook.id;
+                that.$emit('markerClick', post.PostId)
             });
 
-            //Decrease icon size and close popup if open when not hovering
-            marker.on("click", function () {
-                marker.setIcon(defaultIcon);
-                marker.setZIndexOffset(50);
-            });
+            //Set marker on map
+            marker.addTo(this.map);
         });
     }
 }
@@ -82,7 +110,8 @@ export default {
 
 <style scoped>
 #map {
-    width: 40vw;
-    height: 50vh;
+    border-radius: 25px;
+    height: 100%;
+    width: 100%;
 }
 </style>
