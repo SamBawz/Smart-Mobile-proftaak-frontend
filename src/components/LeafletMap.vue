@@ -19,7 +19,7 @@ export default {
     },
     methods: {
         //change marker's icon according to the selected post's id
-        setMarkerIcon(){
+        setMarkerIcon() {
             var defaultIcon = L.icon({
                 iconUrl: "src/assets/WitnessMarker.png",
                 iconSize: [50, 50],
@@ -33,20 +33,38 @@ export default {
             });
 
             this.markers.forEach((item) => {
-                if(item[1].PostId != this.selectedId){
+                if (item[1].PostId != this.selectedId) {
                     item[0].setIcon(defaultIcon)
                 }
-                else{
+                else {
                     item[0].setIcon(highlightIcon);
                     this.map.setView([item[1].PostLatitude, item[1].PostLongitude]);
                 }
             });
-        }
+        },
+        updateMap() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        this.map.setView(
+                            [position.coords.latitude, position.coords.longitude],
+                            10
+                        );
+                    },
+                    (error) => {
+                        console.log(error.message);
+                    }
+                );
+            } else {
+                console.log("Your browser doesn't support the geolocation API");
+            }
+        },
+
     },
     //Watch for change in selected post's id
-    watch: { 
-      	selectedId: function() {
-          this.setMarkerIcon()
+    watch: {
+        selectedId: function () {
+            this.setMarkerIcon()
         }
     },
     mounted() {
@@ -104,6 +122,8 @@ export default {
             //Set marker on map
             marker.addTo(this.map);
         });
+
+        this.updateMap();
     }
 }
 </script>
