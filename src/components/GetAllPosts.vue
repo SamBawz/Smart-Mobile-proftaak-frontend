@@ -32,6 +32,8 @@ export default {
           postTitle: this.title,
           postMessage: this.message,
           postLocationName: this.location,
+          postLatitude: this.latitude,
+          postLongitude: this.longitude,
           postDate: datenow,
           postTime: timenow,
         })
@@ -118,6 +120,33 @@ export default {
                 id="recipient-location"
               />
             </div>
+
+            <div class="form-group">
+              <label for="recipient-latitude" class="col-form-label"
+                >Latitude:</label
+              >
+              <input
+                type="text"
+                placeholder="latitude"
+                v-model="latitude"
+                class="form-control"
+                id="recipient-latitude"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="recipient-longitude" class="col-form-label"
+                >Longitude:</label
+              >
+              <input
+                type="text"
+                placeholder="longitude"
+                v-model="longitude"
+                class="form-control"
+                id="recipient-longitude"
+              />
+            </div>
+
           </form>
         </div>
         <div class="modal-footer">
