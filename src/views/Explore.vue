@@ -24,8 +24,8 @@
       <div id="post" v-if="this.selectedId > -1">
         <div v-for="post in this.posts">
           <h3 id="postTitle" v-if="post.PostId == this.selectedId">{{ post.PostTitle }}</h3>
-          <h3 id="postTitle" v-if="post.PostId == this.selectedId">{{ post.PostMessage }}</h3>
-          <h3 id="postTitle" v-if="post.PostId == this.selectedId">{{ post.PostDate }} - {{ post.PostTime }}</h3>
+          <h3 id="postDescription" v-if="post.PostId == this.selectedId">{{ post.PostMessage }}</h3>
+          <h3 id="postDate" v-if="post.PostId == this.selectedId">{{ post.PostDate }} - {{ post.PostTime }}</h3>
         </div>
       </div>
       <h2 id="noPostTitle" v-else>No post selected...</h2>
@@ -224,10 +224,43 @@ h6 {
   margin-left: 2.5vw;
   margin-top: 2.5vh;
   margin-right: 3vw;
+  position: relative;
 }
 
 #postTitle {
   padding: 10px;
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 36px;
+
+  color: #000000;
+}
+
+#postDescription {
+  margin: 10px;
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+
+  color: #000000;
+}
+
+#postDate {
+  margin: 10px;
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+
+  color: #4e4e4e;
+  position: absolute;
+  bottom: 0;
+  right: 0;
 }
 
 #noPostTitle {

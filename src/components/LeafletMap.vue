@@ -42,6 +42,7 @@ export default {
                 }
             });
         },
+        //Update the map's view according to users location
         updateMap() {
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
