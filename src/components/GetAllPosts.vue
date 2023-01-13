@@ -11,6 +11,7 @@ export default {
       this.axios.get("http://localhost:23498/api/posts").then((result) => {
         // console.warn(result);
         this.posts = result.data;
+        console.warn(result);
       });
     },
     deletePost(id) {
@@ -20,6 +21,32 @@ export default {
         });
       }
     },
+    createPost() {
+      let datenow = new Date(Date.now()).toLocaleString().split(",")[0];
+      let d = new Date();
+      let timenow = d.toTimeString();
+      timenow = timenow.split(" ")[0];
+
+      this.axios
+        .post("http://localhost:23498/api/posts/", {
+          postTitle: this.title,
+          postMessage: this.message,
+          postLocationName: this.location,
+          postLatitude: this.latitude,
+          postLongitude: this.longitude,
+          postDate: datenow,
+          postTime: timenow,
+        })
+        .then(function (response) {
+          console.log(response);
+        })
+        .then(() => {
+          this.getData();
+        })
+        .catch(function (error) {
+          console.log(error);
+        });
+    },
   },
   mounted() {
     this.getData();
@@ -28,6 +55,116 @@ export default {
 </script>
 
 <template>
+  <!-- Create news posts form -->
+  <button
+    type="button"
+    class="btn btn-primary"
+    data-toggle="modal"
+    data-target="#exampleModal"
+    data-whatever="@getbootstrap"
+  >
+    Create news post
+  </button>
+
+  <div
+    class="modal fade"
+    id="exampleModal"
+    tabindex="-1"
+    role="dialog"
+    aria-labelledby="exampleModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">New post</h5>
+          <button
+            type="button"
+            class="close"
+            data-dismiss="modal"
+            aria-label="Close"
+          >
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <form>
+            <div class="form-group">
+              <label for="recipient-name" class="col-form-label">Title:</label>
+              <input
+                type="text"
+                placeholder="title"
+                v-model="title"
+                class="form-control"
+                id="recipient-name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="message-text" class="col-form-label">Message:</label>
+              <textarea
+                class="form-control"
+                id="message-text"
+                placeholder="message"
+                v-model="message"
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label for="recipient-location" class="col-form-label"
+                >Location:</label
+              >
+              <input
+                type="text"
+                placeholder="location"
+                v-model="location"
+                class="form-control"
+                id="recipient-location"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="recipient-latitude" class="col-form-label"
+                >Latitude:</label
+              >
+              <input
+                type="text"
+                placeholder="latitude"
+                v-model="latitude"
+                class="form-control"
+                id="recipient-latitude"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="recipient-longitude" class="col-form-label"
+                >Longitude:</label
+              >
+              <input
+                type="text"
+                placeholder="longitude"
+                v-model="longitude"
+                class="form-control"
+                id="recipient-longitude"
+              />
+            </div>
+
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="btn btn-primary"
+            v-on:click="createPost()"
+            v-on:submit.prevent="onSubmit"
+            data-dismiss="modal"
+          >
+            Create
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards -->
   <div v-for="post in posts" :key="post.postId" class="post">
     <div class="card">
       <div class="card-body">
@@ -37,11 +174,14 @@ export default {
         </p>
         <p class="card-text">
           <small class="text-muted"
-            >Last updated {{ post.postDate }} {{ post.postTime }}</small
+            >Last updated {{ post.postDate }} {{ post.postTime }}, {{ post.postLocationName }}</small
           >
         </p>
         <a href="#" class="card-link">Update</a>
-        <a href="#" class="card-link text-danger" v-on:click="deletePost(post.postId)"
+        <a
+          href="#"
+          class="card-link text-danger"
+          v-on:click="deletePost(post.postId)"
           >Delete</a
         >
       </div>
@@ -54,5 +194,9 @@ export default {
 .card {
   background-color: rgb(255, 255, 255);
   box-shadow: 10px;
+}
+
+.btn-primary {
+  margin-bottom: 20px;
 }
 </style>
