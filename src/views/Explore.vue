@@ -5,9 +5,18 @@
       <LeafletMap @markerClick="updateSelectedId" :posts="this.posts" :selectedId="this.selectedId" />
     </div>
     <div id="filterContainer">
-      <div v-for="post in this.posts">
-        <div id="miniPostContainer" @click="this.selectedId = post.PostId">
-          <h5>{{ post.PostTitle }}</h5>
+      <div id="miniPostsContainer">
+        <div v-for="post in this.posts" :key="post.postId">
+          <div id="miniPostContainer" v-if="this.selectedId != post.PostId" @click="this.selectedId = post.PostId">
+            <h5>{{ post.PostTitle }}</h5>
+            <h6>{{ post.PostLocationName }}</h6>
+          </div>
+          <div v-else>
+            <div id="activeMiniPostContainer">
+              <h5>{{ post.PostTitle }}</h5>
+              <h6>{{ post.PostLocationName }}</h6>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -41,6 +50,7 @@ export default {
           PostTime: "14:04:32",
           PostLatitude: 51.566617,
           PostLongitude: 5.373532,
+          PostLocationName: "Liempde"
         },
         {
           PostId: 1,
@@ -50,6 +60,7 @@ export default {
           PostTime: "11:34:21",
           PostLatitude: 51.449914,
           PostLongitude: 5.467876,
+          PostLocationName: "Eindhoven"
         },
         {
           PostId: 2,
@@ -59,6 +70,7 @@ export default {
           PostTime: "17:32:56",
           PostLatitude: 51.693156,
           PostLongitude: 5.306246,
+          PostLocationName: "'s-Hertogenbosch"
         },
         {
           PostId: 3,
@@ -68,6 +80,7 @@ export default {
           PostTime: "20:36:22",
           PostLatitude: 51.562488,
           PostLongitude: 5.092091,
+          PostLocationName: "Tilburg"
         },
         {
           PostId: 4,
@@ -77,6 +90,27 @@ export default {
           PostTime: "08:18:58",
           PostLatitude: 51.550663,
           PostLongitude: 5.303619,
+          PostLocationName: "Lennisheuvel"
+        },
+        {
+          PostId: 56,
+          PostTitle: "iT2 stagair opgesloten",
+          PostMessage: "Er is een stagair opgesloten om 24/7 te programmeren bij iT2",
+          PostDate: "10/01/2023",
+          PostTime: "15:09:05",
+          PostLatitude: 51.5702828,
+          PostLongitude: 5.4767145,
+          PostLocationName: "Sint-oedenrode"
+        },
+        {
+          PostId: 32,
+          PostTitle: "Backflip over trein",
+          PostMessage: "Een man deed vanmorgen een backflip over de IC naar Zwolle!",
+          PostDate: "13/01/2023",
+          PostTime: "13:03:53",
+          PostLatitude: 51.443290,
+          PostLongitude: 5.480499,
+          PostLocationName: "Eindhoven"
         },
       ],
       selectedId: -1
@@ -115,19 +149,68 @@ export default {
   border-radius: 25px;
   height: 45vh;
   width: 25vw;
-  
+  padding-top: 10px;
+  padding-bottom: 10px;
+
   float: left;
   margin-left: 2.5vw;
   margin-right: 3vw;
 }
 
-#miniPostContainer{
+#miniPostsContainer {
+  height: 100%;
+  width: 96%;
+  overflow-y: auto;
+}
+
+#miniPostContainer {
   background-color: #C39090;
   border-radius: 20px;
-  height: 5vh;
+  height: 7.5vh;
   margin-left: 1vw;
   margin-right: 1vw;
-  margin-top: 1vh;
+  margin-bottom: 1vh;
+  cursor: pointer;
+}
+
+#activeMiniPostContainer {
+  background-color: #803F3C;
+  border-radius: 20px;
+  height: 7.5vh;
+  margin-left: 1vw;
+  margin-right: 1vw;
+  margin-bottom: 1vh;
+  cursor: pointer;
+}
+
+h5 {
+  color: #FFFFFF;
+
+  padding: 10px;
+  margin-right: (100% - 20px);
+  margin-bottom: 0px;
+}
+
+h6 {
+  color: #FFFFFF;
+
+  padding-right: 10px;
+  float: right;
+}
+
+/* width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #D9D9D9;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888;
 }
 
 #postContainer {
@@ -143,11 +226,11 @@ export default {
   margin-right: 3vw;
 }
 
-#postTitle{
+#postTitle {
   padding: 10px;
 }
 
-#noPostTitle{
+#noPostTitle {
   font: 11;
   padding: 10px;
 }
@@ -160,7 +243,7 @@ h1 {
   line-height: 75px;
   color: #000000;
 
-  float:left;
+  float: left;
   margin-left: 5vw;
   margin-top: 5vh;
   margin-right: 15vw;
