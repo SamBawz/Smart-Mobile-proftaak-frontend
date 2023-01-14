@@ -125,161 +125,318 @@ export default {
 </script>
 
 <style scoped>
-#container {
-  height: 100vh;
-  width: 80vw;
-  margin: 0;
+@media only screen and (min-width: 1201px) {
+  #container {
+    height: 100vh;
+    width: 80vw;
+    margin: 0;
+  }
+
+  #mapContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 90vh;
+    width: 40vw;
+    margin-top: 5vh;
+    margin-right: 5vw;
+    margin-bottom: 5vh;
+    float: right;
+  }
+
+  #filterContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 45vh;
+    width: 25vw;
+    padding-top: 10px;
+    padding-bottom: 10px;
+
+    float: left;
+    margin-left: 2.5vw;
+    margin-right: 3vw;
+  }
+
+  #miniPostsContainer {
+    height: 100%;
+    width: 96%;
+    overflow-y: auto;
+  }
+
+  #miniPostContainer {
+    background-color: #C39090;
+    border-radius: 20px;
+    height: 7.5vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+    cursor: pointer;
+  }
+
+  #activeMiniPostContainer {
+    background-color: #803F3C;
+    border-radius: 20px;
+    height: 7.5vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+    cursor: pointer;
+  }
+
+  h5 {
+    color: #FFFFFF;
+
+    padding: 10px;
+    margin-right: (100% - 20px);
+    margin-bottom: 0px;
+  }
+
+  h6 {
+    color: #FFFFFF;
+
+    padding-right: 10px;
+    float: right;
+  }
+
+  /* width */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #D9D9D9;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+  }
+
+  #postContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 32vh;
+    width: 25vw;
+
+    float: left;
+    margin-left: 2.5vw;
+    margin-top: 2.5vh;
+    margin-right: 3vw;
+    position: relative;
+  }
+
+  #postTitle {
+    padding: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 36px;
+
+    color: #000000;
+  }
+
+  #postDescription {
+    margin: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+
+    color: #000000;
+  }
+
+  #postDate {
+    margin: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+
+    color: #4e4e4e;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+
+  #noPostTitle {
+    font: 11;
+    padding: 10px;
+  }
+
+  h1 {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 75px;
+    color: #000000;
+
+    float: left;
+    margin-left: 5vw;
+    margin-top: 5vh;
+    margin-right: 15vw;
+    margin-bottom: 2vh;
+  }
 }
 
-#mapContainer {
-  background: #FFFFFF;
-  box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
-  border-radius: 25px;
-  height: 90vh;
-  width: 40vw;
-  margin-top: 5vh;
-  margin-right: 5vw;
-  margin-bottom: 5vh;
-  float: right;
-}
+/* Design for mobile layout */
+@media only screen and (max-width: 1200px) {
+  #container {
+    height: 100vh;
+    width: 100%;
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: fixed;
+  }
 
-#filterContainer {
-  background: #FFFFFF;
-  box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
-  border-radius: 25px;
-  height: 45vh;
-  width: 25vw;
-  padding-top: 10px;
-  padding-bottom: 10px;
+  #mapContainer {
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 80%;
+    width: 60vw;
+    margin-left: max(12.5vw, 100px);
+    margin-right: max(5vw, 50px);
+  }
 
-  float: left;
-  margin-left: 2.5vw;
-  margin-right: 3vw;
-}
+  #filterContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 45vh;
+    width: 60vw;
+    margin-left: max(12.5vw, 100px);
+    margin-top: 2.5vh;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
 
-#miniPostsContainer {
-  height: 100%;
-  width: 96%;
-  overflow-y: auto;
-}
+  #miniPostsContainer {
+    height: 100%;
+    width: 96%;
+    overflow-y: auto;
+  }
 
-#miniPostContainer {
-  background-color: #C39090;
-  border-radius: 20px;
-  height: 7.5vh;
-  margin-left: 1vw;
-  margin-right: 1vw;
-  margin-bottom: 1vh;
-  cursor: pointer;
-}
+  #miniPostContainer {
+    background-color: #C39090;
+    border-radius: 20px;
+    height: 7.5vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+    cursor: pointer;
+  }
 
-#activeMiniPostContainer {
-  background-color: #803F3C;
-  border-radius: 20px;
-  height: 7.5vh;
-  margin-left: 1vw;
-  margin-right: 1vw;
-  margin-bottom: 1vh;
-  cursor: pointer;
-}
+  #activeMiniPostContainer {
+    background-color: #803F3C;
+    border-radius: 20px;
+    height: 7.5vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+    cursor: pointer;
+  }
 
-h5 {
-  color: #FFFFFF;
+  h5 {
+    color: #FFFFFF;
+    font-size: 16px;
+    padding: 10px;
+    margin-right: (100% - 20px);
+    margin-bottom: 0px;
+  }
 
-  padding: 10px;
-  margin-right: (100% - 20px);
-  margin-bottom: 0px;
-}
+  h6 {
+    color: #FFFFFF;
+    font-size: 14px;
+    padding-right: 10px;
+    float: right;
+  }
 
-h6 {
-  color: #FFFFFF;
+  /* width */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
 
-  padding-right: 10px;
-  float: right;
-}
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #D9D9D9;
+  }
 
-/* width */
-::-webkit-scrollbar {
-  width: 10px;
-}
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+  }
 
-/* Track */
-::-webkit-scrollbar-track {
-  background: #D9D9D9;
-}
+  #postContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 32vh;
+    width: 60vw;
+    margin-left: max(12.5vw, 100px);
+    margin-bottom: 2.5vh;
+    margin-top: 2.5vh;
+    position: relative;
+  }
 
-/* Handle */
-::-webkit-scrollbar-thumb {
-  background: #888;
-}
+  #postTitle {
+    padding: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 36px;
 
-#postContainer {
-  background: #FFFFFF;
-  box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
-  border-radius: 25px;
-  height: 32vh;
-  width: 25vw;
+    color: #000000;
+  }
 
-  float: left;
-  margin-left: 2.5vw;
-  margin-top: 2.5vh;
-  margin-right: 3vw;
-  position: relative;
-}
+  #postDescription {
+    margin: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 24px;
 
-#postTitle {
-  padding: 10px;
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 24px;
-  line-height: 36px;
+    color: #000000;
+  }
 
-  color: #000000;
-}
+  #postDate {
+    margin: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 24px;
 
-#postDescription {
-  margin: 10px;
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 24px;
+    color: #4e4e4e;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
 
-  color: #000000;
-}
+  #noPostTitle {
+    font: 11;
+    padding: 10px;
+  }
 
-#postDate {
-  margin: 10px;
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 500;
-  font-size: 20px;
-  line-height: 24px;
+  h1 {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 75px;
+    color: #000000;
 
-  color: #4e4e4e;
-  position: absolute;
-  bottom: 0;
-  right: 0;
-}
-
-#noPostTitle {
-  font: 11;
-  padding: 10px;
-}
-
-h1 {
-  font-family: 'Poppins';
-  font-style: normal;
-  font-weight: 700;
-  font-size: 50px;
-  line-height: 75px;
-  color: #000000;
-
-  float: left;
-  margin-left: 5vw;
-  margin-top: 5vh;
-  margin-right: 15vw;
-  margin-bottom: 2vh;
+    margin-left: max(12.5vw, 100px);
+    margin-top: 5vh;
+    margin-bottom: 2vh;
+  }
 }
 </style>
