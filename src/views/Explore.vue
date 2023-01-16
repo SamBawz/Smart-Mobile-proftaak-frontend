@@ -162,9 +162,8 @@ export default {
     width: 25vw;
     padding-top: 10px;
     padding-bottom: 10px;
-
     float: left;
-    margin-left: 2.5vw;
+    margin-left: 32px;
     margin-right: 3vw;
   }
 
@@ -230,9 +229,8 @@ export default {
     border-radius: 25px;
     height: 32vh;
     width: 25vw;
-
     float: left;
-    margin-left: 2.5vw;
+    margin-left: 32px;
     margin-top: 2.5vh;
     margin-right: 3vw;
     position: relative;
@@ -286,9 +284,9 @@ export default {
     font-size: 50px;
     line-height: 75px;
     color: #000000;
-
+    margin-top:32px;
     float: left;
-    margin-left: 3vw;
+    margin-left: 32px;
     margin-right: 15vw;
     margin-bottom: 2vh;
   }
