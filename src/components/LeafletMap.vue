@@ -33,12 +33,12 @@ export default {
             });
 
             this.markers.forEach((item) => {
-                if (item[1].PostId != this.selectedId) {
+                if (item[1].postId != this.selectedId) {
                     item[0].setIcon(defaultIcon)
                 }
                 else {
                     item[0].setIcon(highlightIcon);
-                    this.map.setView([item[1].PostLatitude, item[1].PostLongitude]);
+                    this.map.setView([item[1].postLatitude, item[1].postLongitude]);
                 }
             });
         },
@@ -108,7 +108,7 @@ export default {
 
             //Create marker
             let marker = L
-                .marker([post.PostLatitude, post.PostLongitude], {
+                .marker([post.postLatitude, post.postLongitude], {
                     icon: defaultIcon,
                 });
 
@@ -117,7 +117,7 @@ export default {
 
             //sent selected post's id to parent
             marker.on("click", function () {
-                that.$emit('markerClick', post.PostId)
+                that.$emit('markerClick', post.postId)
             });
 
             //Set marker on map

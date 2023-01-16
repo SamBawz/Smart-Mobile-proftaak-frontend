@@ -7,14 +7,14 @@
     <div id="filterContainer">
       <div id="miniPostsContainer">
         <div v-for="post in this.posts" :key="post.postId">
-          <div id="miniPostContainer" v-if="this.selectedId != post.PostId" @click="this.selectedId = post.PostId">
-            <h5>{{ post.PostTitle }}</h5>
-            <h6>{{ post.PostLocationName }}</h6>
+          <div id="miniPostContainer" v-if="this.selectedId != post.postId" @click="this.selectedId = post.postId">
+            <h5>{{ post.postTitle }}</h5>
+            <h6>{{ post.postLocationName }}</h6>
           </div>
           <div v-else>
             <div id="activeMiniPostContainer">
-              <h5>{{ post.PostTitle }}</h5>
-              <h6>{{ post.PostLocationName }}</h6>
+              <h5>{{ post.postTitle }}</h5>
+              <h6>{{ post.postLocationName }}</h6>
             </div>
           </div>
         </div>
@@ -23,9 +23,9 @@
     <div id="postContainer">
       <div id="post" v-if="this.selectedId > -1">
         <div v-for="post in this.posts">
-          <h3 id="postTitle" v-if="post.PostId == this.selectedId">{{ post.PostTitle }}</h3>
-          <h3 id="postDescription" v-if="post.PostId == this.selectedId">{{ post.PostMessage }}</h3>
-          <h3 id="postDate" v-if="post.PostId == this.selectedId">{{ post.PostDate }} - {{ post.PostTime }}</h3>
+          <h3 id="postTitle" v-if="post.postId == this.selectedId">{{ post.postTitle }}</h3>
+          <h3 id="postDescription" v-if="post.postId == this.selectedId">{{ post.postMessage }}</h3>
+          <h3 id="postDate" v-if="post.postId == this.selectedId">{{ post.postDate }} - {{ post.postTime }}</h3>
         </div>
       </div>
       <h2 id="noPostTitle" v-else>No post selected...</h2>
