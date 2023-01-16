@@ -47,6 +47,7 @@ export default {
         })
         .then((res) => res.data)
         .then((data) => {
+          this.getData();
           console.log(data);
         })
         .catch((err) => {
