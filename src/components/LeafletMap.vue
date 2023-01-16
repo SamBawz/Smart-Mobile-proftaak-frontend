@@ -7,12 +7,12 @@ import L from "leaflet"
 
 export default {
     name: "LeafletMap",
-    props: {
-        posts: [],
+    props: {    
         selectedId: Number,
     },
     data() {
         return {
+            posts: [],
             map: null,
             markers: [],
         }

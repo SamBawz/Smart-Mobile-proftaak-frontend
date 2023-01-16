@@ -31,11 +31,11 @@ export default {
 
       this.axios
         .put("http://localhost:23498/api/posts", {
-          postId: id,
-          postTitle: this.title,
-          postMessage: this.message,
-          datenow,
-          timenow,
+          postId: this.postById.postId,
+          postTitle: this.newTitle,
+          postMessage: this.newMessage,
+          postDate: datenow,
+          postTime: timenow,
           postLatitude: this.newLatitude,
           postLongitude: this.newLongitude,
           postLocationName: this.newLocationName,
@@ -261,7 +261,7 @@ export default {
                     <input
                       type="text"
                       :placeholder=postById.postTitle
-                      v-model="title"
+                      v-model="newTitle"
                       class="form-control"
                       id="recipient-name"
                     />
@@ -274,7 +274,7 @@ export default {
                       class="form-control"
                       id="message-text"
                       :placeholder=postById.postMessage
-                      v-model="message"
+                      v-model="newMessage"
                     ></textarea>
                   </div>
 
