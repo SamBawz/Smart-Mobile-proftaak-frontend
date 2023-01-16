@@ -3,16 +3,11 @@ export default {
   name: "Posts",
   data() {
     return {
-      post: [],
+      postById: [],
       posts: [],
     };
   },
   methods: {
-    getRandomIntBetween() {
-      var randomNum = Math.floor(Math.random() * (1000 - 2 + 1)) + 2;
-      console.log(randomNum);
-      return randomNum;
-    },
     getData() {
       this.axios.get("http://localhost:23498/api/posts").then((result) => {
         this.posts = result.data;
@@ -24,8 +19,8 @@ export default {
         .get("http://localhost:23498/api/posts/" + id)
         .then((result) => {
           // console.warn(result);
-          this.post = result.data;
-          console.warn(result);
+          this.postById = result.data;
+          console.log(result);
         });
     },
     updatePost(id) {
@@ -37,8 +32,8 @@ export default {
       this.axios
         .put("http://localhost:23498/api/posts", {
           postId: id,
-          postTitle: this.newTitle,
-          postMessage: this.newMessage,
+          postTitle: this.title,
+          postMessage: this.message,
           datenow,
           timenow,
           postLatitude: this.newLatitude,
@@ -207,7 +202,7 @@ export default {
 
   <!-- Posts -->
   <div v-for="post in posts" :key="post.postId" class="post">
-    <div class="card">
+    <div class="card" id="border-styling">
       <div class="card-body">
         <h5 class="card-title">{{ post.postTitle }}</h5>
         <p class="card-text">
@@ -235,7 +230,7 @@ export default {
           class="modal fade bd-example-modal-lg"
           tabindex="-1"
           role="dialog"
-          :aria-labelledby=uniqueNumber
+          aria-labelledby="test"
           aria-hidden="true"
         >
           <div class="modal-dialog modal-lg">
@@ -255,29 +250,31 @@ export default {
                 <form>
                   <div class="form-group">
                     <label for="recipient-name" class="col-form-label"
-                      >ID: {{ post.postId }}</label
+                      >ID: {{ postById.postId }}</label
                     >
                   </div>
 
                   <div class="form-group">
                     <label for="recipient-name" class="col-form-label"
-                      >Title: ({{ post.postTitle }})</label
+                      >Title: </label
                     >
                     <input
                       type="text"
-                      v-model="newTitle"
+                      :placeholder=postById.postTitle
+                      v-model="title"
                       class="form-control"
                       id="recipient-name"
                     />
                   </div>
                   <div class="form-group">
                     <label for="message-text" class="col-form-label"
-                      >Message: ({{ post.postMessage }})</label
+                      >Message:</label
                     >
                     <textarea
                       class="form-control"
                       id="message-text"
-                      v-model="newMessage"
+                      :placeholder=postById.postMessage
+                      v-model="message"
                     ></textarea>
                   </div>
 
@@ -288,6 +285,7 @@ export default {
                     <input
                       type="text"
                       v-model="newLocationName"
+                      :placeholder=postById.postLocationName
                       class="form-control"
                       id="recipient-location"
                     />
@@ -354,5 +352,15 @@ export default {
 
 .btn-primary {
   margin-bottom: 20px;
+}
+
+#border-styling {
+  box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+  border-radius: 25px;
+}
+
+.modal-content {
+  box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+  border-radius: 25px;
 }
 </style>
