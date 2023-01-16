@@ -2,7 +2,7 @@
   <div id="container">
     <h1>Explore</h1>
     <div id="mapContainer">
-      <LeafletMap @markerClick="updateSelectedId" :posts="this.posts" :selectedId="this.selectedId" />
+      <LeafletMap @markerClick="updateSelectedId" @postsLoaded="updatePosts" :selectedId="this.selectedId" />
     </div>
     <div id="filterContainer">
       <div id="miniPostsContainer">
@@ -120,17 +120,10 @@ export default {
     updateSelectedId(id) {
       this.selectedId = id;
     },
-    getAllPosts() {
-      this.axios.get("http://localhost:23498/api/posts").then((result) => {
-        // console.warn(result);
-        this.posts = result.data;
-        console.log(result);
-      });
+    updatePosts(array){
+      this.posts = array
     },
   },
-  async created(){
-    await this.getAllPosts();
-  }
 }
 </script>
 

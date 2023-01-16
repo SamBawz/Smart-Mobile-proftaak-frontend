@@ -71,60 +71,71 @@ export default {
     mounted() {
         var that = this;
 
-        //Set up leaflet map
-        this.map = L.map("map", {
-            zoomControl: false,
-            maxBounds: [
-                //south west
-                [50.5, 2.975795],
-                //north east
-                [53.8, 7.576723]
-            ]
-        }).setView([52, 5], 7);
+        this.axios
+            .get("http://localhost:23498/api/posts")
+            .then((result) => {
+                // console.warn(result);
+                this.posts = result.data;
+                console.log(result);
 
-        //Set up tilelayer using mapbox
-        L.tileLayer(
-            "https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}",
-            {
-                noWrap: false,
-                maxZoom: 18,
-                minZoom: 7,
-                id: "nitrocat22/cl8489bcw00ja14mprjuvc9pm",
-                TileSize: 512,
-                accessToken: "pk.eyJ1Ijoibml0cm9jYXQyMiIsImEiOiJjbGNxN3UyZzMwMTEzM3ZwM2dvc3dodDgyIn0.0I1RpTyggakdU5QIWrMcTA",
-            }
-        )
-            .addTo(this.map);
+                //send loaded posts to parent
+                that.$emit('postsLoaded', this.posts)
+                
+                //Set up leaflet map
+                this.map = L.map("map", {
+                    zoomControl: false,
+                    maxBounds: [
+                        //south west
+                        [50.5, 2.975795],
+                        //north east
+                        [53.8, 7.576723]
+                    ]
+                }).setView([52, 5], 7);
 
-        //Set all post-markers in list and add to map
-        this.posts.forEach((post) => {
+                //Set up tilelayer using mapbox
+                L.tileLayer(
+                    "https://api.mapbox.com/styles/v1/{id}/tiles/{z}/{x}/{y}?access_token={accessToken}",
+                    {
+                        noWrap: false,
+                        maxZoom: 18,
+                        minZoom: 7,
+                        id: "nitrocat22/cl8489bcw00ja14mprjuvc9pm",
+                        TileSize: 512,
+                        accessToken: "pk.eyJ1Ijoibml0cm9jYXQyMiIsImEiOiJjbGNxN3UyZzMwMTEzM3ZwM2dvc3dodDgyIn0.0I1RpTyggakdU5QIWrMcTA",
+                    }
+                )
+                    .addTo(this.map);
 
-            //Create defaultmarker icon
-            var defaultIcon = L.icon({
-                iconUrl: "src/assets/WitnessMarker.png",
-                iconSize: [50, 50],
-                iconAnchor: [25, 50],
-            });
+                //Set all post-markers in list and add to map
+                this.posts.forEach((post) => {
 
-            //Create marker
-            let marker = L
-                .marker([post.postLatitude, post.postLongitude], {
-                    icon: defaultIcon,
+                    //Create defaultmarker icon
+                    var defaultIcon = L.icon({
+                        iconUrl: "src/assets/WitnessMarker.png",
+                        iconSize: [50, 50],
+                        iconAnchor: [25, 50],
+                    });
+
+                    //Create marker
+                    let marker = L
+                        .marker([post.postLatitude, post.postLongitude], {
+                            icon: defaultIcon,
+                        });
+
+                    //Add marker to marker list with it's post
+                    this.markers.push([marker, post]);
+
+                    //sent selected post's id to parent
+                    marker.on("click", function () {
+                        that.$emit('markerClick', post.postId)
+                    });
+
+                    //Set marker on map
+                    marker.addTo(this.map);
                 });
 
-            //Add marker to marker list with it's post
-            this.markers.push([marker, post]);
-
-            //sent selected post's id to parent
-            marker.on("click", function () {
-                that.$emit('markerClick', post.postId)
+                this.updateMap();
             });
-
-            //Set marker on map
-            marker.addTo(this.map);
-        });
-
-        this.updateMap();
     }
 }
 </script>
