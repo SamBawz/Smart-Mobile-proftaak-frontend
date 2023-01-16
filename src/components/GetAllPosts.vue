@@ -3,17 +3,57 @@ export default {
   name: "Posts",
   data() {
     return {
+      post: [],
       posts: [],
     };
   },
   methods: {
+    getRandomIntBetween() {
+      var randomNum = Math.floor(Math.random() * (1000 - 2 + 1)) + 2;
+      console.log(randomNum);
+      return randomNum;
+    },
     getData() {
       this.axios.get("http://localhost:23498/api/posts").then((result) => {
-        // console.warn(result);
         this.posts = result.data;
-        console.warn(result);
+        // console.warn(result);
       });
     },
+    getPostById(id) {
+      this.axios
+        .get("http://localhost:23498/api/posts/" + id)
+        .then((result) => {
+          // console.warn(result);
+          this.post = result.data;
+          console.warn(result);
+        });
+    },
+    updatePost(id) {
+      let datenow = new Date(Date.now()).toLocaleString().split(",")[0];
+      let d = new Date();
+      let timenow = d.toTimeString();
+      timenow = timenow.split(" ")[0];
+
+      this.axios
+        .put("http://localhost:23498/api/posts", {
+          postId: id,
+          postTitle: this.newTitle,
+          postMessage: this.newMessage,
+          datenow,
+          timenow,
+          postLatitude: this.newLatitude,
+          postLongitude: this.newLongitude,
+          postLocationName: this.newLocationName,
+        })
+        .then((res) => res.data)
+        .then((data) => {
+          console.log(data);
+        })
+        .catch((err) => {
+          console.log(err);
+        });
+    },
+
     deletePost(id) {
       if (confirm("Do you really want to delete this post?")) {
         this.axios.delete("http://localhost:23498/api/posts/" + id).then(() => {
@@ -55,7 +95,7 @@ export default {
 </script>
 
 <template>
-  <!-- Create news posts form -->
+  <!-- Create posts form -->
   <button
     type="button"
     class="btn btn-primary"
@@ -146,7 +186,6 @@ export default {
                 id="recipient-longitude"
               />
             </div>
-
           </form>
         </div>
         <div class="modal-footer">
@@ -163,8 +202,9 @@ export default {
       </div>
     </div>
   </div>
+  <!-- End of create post -->
 
-  <!-- Cards -->
+  <!-- Posts -->
   <div v-for="post in posts" :key="post.postId" class="post">
     <div class="card">
       <div class="card-body">
@@ -174,10 +214,125 @@ export default {
         </p>
         <p class="card-text">
           <small class="text-muted"
-            >Last updated {{ post.postDate }} {{ post.postTime }}, {{ post.postLocationName }}</small
+            >Last updated {{ post.postDate }} {{ post.postTime }},
+            {{ post.postLocationName }}</small
           >
         </p>
-        <a href="#" class="card-link">Update</a>
+
+        <!-- Update posts form -->
+        <a
+          href="#"
+          class="text-success"
+          data-toggle="modal"
+          data-target=".bd-example-modal-lg"
+          v-on:click="getPostById(post.postId)"
+        >
+          Update
+        </a>
+
+        <div
+          class="modal fade bd-example-modal-lg"
+          tabindex="-1"
+          role="dialog"
+          :aria-labelledby=uniqueNumber
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Update post</h5>
+                <button
+                  type="button"
+                  class="close"
+                  data-dismiss="modal"
+                  aria-label="Close"
+                >
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+              <div class="modal-body">
+                <form>
+                  <div class="form-group">
+                    <label for="recipient-name" class="col-form-label"
+                      >ID: {{ post.postId }}</label
+                    >
+                  </div>
+
+                  <div class="form-group">
+                    <label for="recipient-name" class="col-form-label"
+                      >Title: ({{ post.postTitle }})</label
+                    >
+                    <input
+                      type="text"
+                      v-model="newTitle"
+                      class="form-control"
+                      id="recipient-name"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="message-text" class="col-form-label"
+                      >Message: ({{ post.postMessage }})</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="message-text"
+                      v-model="newMessage"
+                    ></textarea>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="recipient-location" class="col-form-label"
+                      >Location:</label
+                    >
+                    <input
+                      type="text"
+                      v-model="newLocationName"
+                      class="form-control"
+                      id="recipient-location"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="recipient-latitude" class="col-form-label"
+                      >Latitude:</label
+                    >
+                    <input
+                      type="text"
+                      v-model="newLatitude"
+                      class="form-control"
+                      id="recipient-latitude"
+                    />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="recipient-longitude" class="col-form-label"
+                      >Longitude:</label
+                    >
+                    <input
+                      type="text"
+                      v-model="newLongitude"
+                      class="form-control"
+                      id="recipient-longitude"
+                    />
+                  </div>
+                </form>
+              </div>
+              <div class="modal-footer">
+                <button
+                  type="button"
+                  class="btn btn-primary"
+                  v-on:click="updatePost(post.postId)"
+                  v-on:submit.prevent="onSubmit"
+                  data-dismiss="modal"
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End of update posts form -->
+
         <a
           href="#"
           class="card-link text-danger"
