@@ -129,7 +129,7 @@ export default {
     },
   },
   async created(){
-    this.posts = await this.getAllPosts();
+    await this.getAllPosts();
   }
 }
 </script>
