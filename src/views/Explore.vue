@@ -42,76 +42,76 @@ export default {
   data() {
     return {
       posts: [
-        // {
-        //   PostId: 0,
-        //   PostTitle: "Kat vast in boom",
-        //   PostMessage: "Er zat gisteren nacht een kat vast in de boom",
-        //   PostDate: "12/02/2023",
-        //   PostTime: "14:04:32",
-        //   PostLatitude: 51.566617,
-        //   PostLongitude: 5.373532,
-        //   PostLocationName: "Liempde"
-        // },
-        // {
-        //   PostId: 1,
-        //   PostTitle: "Man kruipt in riool",
-        //   PostMessage: "Man kruipt achter zijn hondje aan die het riool in gerend is",
-        //   PostDate: "06/11/2022",
-        //   PostTime: "11:34:21",
-        //   PostLatitude: 51.449914,
-        //   PostLongitude: 5.467876,
-        //   PostLocationName: "Eindhoven"
-        // },
-        // {
-        //   PostId: 2,
-        //   PostTitle: "Hond vast in boom",
-        //   PostMessage: "Er zat gisteren nacht een hond vast in de boom",
-        //   PostDate: "25/06/2022",
-        //   PostTime: "17:32:56",
-        //   PostLatitude: 51.693156,
-        //   PostLongitude: 5.306246,
-        //   PostLocationName: "'s-Hertogenbosch"
-        // },
-        // {
-        //   PostId: 3,
-        //   PostTitle: "Boom vast in kat",
-        //   PostMessage: "Er zat gisteren nacht een boom vast in de kat",
-        //   PostDate: "11/09/2022",
-        //   PostTime: "20:36:22",
-        //   PostLatitude: 51.562488,
-        //   PostLongitude: 5.092091,
-        //   PostLocationName: "Tilburg"
-        // },
-        // {
-        //   PostId: 4,
-        //   PostTitle: "Boom vast in boom",
-        //   PostMessage: "Er zat vanochtend een boom vast in de boom, hoe dan?!?!?!",
-        //   PostDate: "06/01/2023",
-        //   PostTime: "08:18:58",
-        //   PostLatitude: 51.550663,
-        //   PostLongitude: 5.303619,
-        //   PostLocationName: "Lennisheuvel"
-        // },
-        // {
-        //   PostId: 56,
-        //   PostTitle: "iT2 stagair opgesloten",
-        //   PostMessage: "Er is een stagair opgesloten om 24/7 te programmeren bij iT2",
-        //   PostDate: "10/01/2023",
-        //   PostTime: "15:09:05",
-        //   PostLatitude: 51.5702828,
-        //   PostLongitude: 5.4767145,
-        //   PostLocationName: "Sint-oedenrode"
-        // },
-        // {
-        //   PostId: 32,
-        //   PostTitle: "Backflip over trein",
-        //   PostMessage: "Een man deed vanmorgen een backflip over de IC naar Zwolle!",
-        //   PostDate: "13/01/2023",
-        //   PostTime: "13:03:53",
-        //   PostLatitude: 51.443290,
-        //   PostLongitude: 5.480499,
-        //   PostLocationName: "Eindhoven"
-        // },
+      //   {
+      //     postId: 0,
+      //     postTitle: "Kat vast in boom",
+      //     postMessage: "Er zat gisteren nacht een kat vast in de boom",
+      //     postDate: "12/02/2023",
+      //     postTime: "14:04:32",
+      //     postLatitude: 51.566617,
+      //     postLongitude: 5.373532,
+      //     postLocationName: "Liempde"
+      //   },
+      //   {
+      //     postId: 1,
+      //     postTitle: "Man kruipt in riool",
+      //     postMessage: "Man kruipt achter zijn hondje aan die het riool in gerend is",
+      //     postDate: "06/11/2022",
+      //     postTime: "11:34:21",
+      //     postLatitude: 51.449914,
+      //     postLongitude: 5.467876,
+      //     postLocationName: "Eindhoven"
+      //   },
+      //   {
+      //     postId: 2,
+      //     postTitle: "Hond vast in boom",
+      //     postMessage: "Er zat gisteren nacht een hond vast in de boom",
+      //     postDate: "25/06/2022",
+      //     PostTime: "17:32:56",
+      //     postLatitude: 51.693156,
+      //     postLongitude: 5.306246,
+      //     postLocationName: "'s-Hertogenbosch"
+      //   },
+      //   {
+      //     postId: 3,
+      //     postTitle: "Boom vast in kat",
+      //     postMessage: "Er zat gisteren nacht een boom vast in de kat",
+      //     postDate: "11/09/2022",
+      //     postTime: "20:36:22",
+      //     postLatitude: 51.562488,
+      //     postLongitude: 5.092091,
+      //     postLocationName: "Tilburg"
+      //   },
+      //   {
+      //     postId: 4,
+      //     postTitle: "Boom vast in boom",
+      //     postMessage: "Er zat vanochtend een boom vast in de boom, hoe dan?!?!?!",
+      //     postDate: "06/01/2023",
+      //     postTime: "08:18:58",
+      //     postLatitude: 51.550663,
+      //     postLongitude: 5.303619,
+      //     postLocationName: "Lennisheuvel"
+      //   },
+      //   {
+      //     postId: 56,
+      //     postTitle: "iT2 stagair opgesloten",
+      //     postMessage: "Er is een stagair opgesloten om 24/7 te programmeren bij iT2",
+      //     postDate: "10/01/2023",
+      //     postTime: "15:09:05",
+      //     postLatitude: 51.5702828,
+      //     postLongitude: 5.4767145,
+      //     postLocationName: "Sint-oedenrode"
+      //   },
+      //   {
+      //     postId: 32,
+      //     postTitle: "Backflip over trein",
+      //     postMessage: "Een man deed vanmorgen een backflip over de IC naar Zwolle!",
+      //     postDate: "13/01/2023",
+      //     postTime: "13:03:53",
+      //     postLatitude: 51.443290,
+      //     postLongitude: 5.480499,
+      //     postLocationName: "Eindhoven"
+      //   },
       ],
       selectedId: -1
     }
@@ -288,8 +288,7 @@ export default {
     color: #000000;
 
     float: left;
-    margin-left: 5vw;
-    margin-top: 5vh;
+    margin-left: 3vw;
     margin-right: 15vw;
     margin-bottom: 2vh;
   }
@@ -443,8 +442,7 @@ export default {
     font-size: 50px;
     line-height: 75px;
     color: #000000;
-
-    margin-left: max(12.5vw, 100px);
+    margin-left: 32px;
     margin-top: 5vh;
     margin-bottom: 2vh;
   }
