@@ -1,13 +1,441 @@
 <template>
-  <main id="explore">
+  <div id="container">
     <h1>Explore</h1>
-    <img src="../assets/maps.png" />
-  </main>
+    <div id="mapContainer">
+      <LeafletMap @markerClick="updateSelectedId" @postsLoaded="updatePosts" :selectedId="this.selectedId" />
+    </div>
+    <div id="filterContainer">
+      <div id="miniPostsContainer">
+        <div v-for="post in this.posts" :key="post.postId">
+          <div id="miniPostContainer" v-if="this.selectedId != post.postId" @click="this.selectedId = post.postId">
+            <h5>{{ post.postTitle }}</h5>
+            <h6>{{ post.postLocationName }}</h6>
+          </div>
+          <div v-else>
+            <div id="activeMiniPostContainer">
+              <h5>{{ post.postTitle }}</h5>
+              <h6>{{ post.postLocationName }}</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="postContainer">
+      <div id="post" v-if="this.selectedId > -1">
+        <div v-for="post in this.posts">
+          <h3 id="postTitle" v-if="post.postId == this.selectedId">{{ post.postTitle }}</h3>
+          <h3 id="postDescription" v-if="post.postId == this.selectedId">{{ post.postMessage }}</h3>
+          <h3 id="postDate" v-if="post.postId == this.selectedId">{{ post.postDate }} - {{ post.postTime }}</h3>
+        </div>
+      </div>
+      <h2 id="noPostTitle" v-else>No post selected...</h2>
+    </div>
+  </div>
 </template>
 
-<style>
-img {
-  height: 550px;
-  width: 1000px;
+<script>
+import LeafletMap from "../components/LeafletMap.vue"
+export default {
+  components: {
+    LeafletMap,
+  },
+  data() {
+    return {
+      posts: [
+      //   {
+      //     postId: 0,
+      //     postTitle: "Kat vast in boom",
+      //     postMessage: "Er zat gisteren nacht een kat vast in de boom",
+      //     postDate: "12/02/2023",
+      //     postTime: "14:04:32",
+      //     postLatitude: 51.566617,
+      //     postLongitude: 5.373532,
+      //     postLocationName: "Liempde"
+      //   },
+      //   {
+      //     postId: 1,
+      //     postTitle: "Man kruipt in riool",
+      //     postMessage: "Man kruipt achter zijn hondje aan die het riool in gerend is",
+      //     postDate: "06/11/2022",
+      //     postTime: "11:34:21",
+      //     postLatitude: 51.449914,
+      //     postLongitude: 5.467876,
+      //     postLocationName: "Eindhoven"
+      //   },
+      //   {
+      //     postId: 2,
+      //     postTitle: "Hond vast in boom",
+      //     postMessage: "Er zat gisteren nacht een hond vast in de boom",
+      //     postDate: "25/06/2022",
+      //     PostTime: "17:32:56",
+      //     postLatitude: 51.693156,
+      //     postLongitude: 5.306246,
+      //     postLocationName: "'s-Hertogenbosch"
+      //   },
+      //   {
+      //     postId: 3,
+      //     postTitle: "Boom vast in kat",
+      //     postMessage: "Er zat gisteren nacht een boom vast in de kat",
+      //     postDate: "11/09/2022",
+      //     postTime: "20:36:22",
+      //     postLatitude: 51.562488,
+      //     postLongitude: 5.092091,
+      //     postLocationName: "Tilburg"
+      //   },
+      //   {
+      //     postId: 4,
+      //     postTitle: "Boom vast in boom",
+      //     postMessage: "Er zat vanochtend een boom vast in de boom, hoe dan?!?!?!",
+      //     postDate: "06/01/2023",
+      //     postTime: "08:18:58",
+      //     postLatitude: 51.550663,
+      //     postLongitude: 5.303619,
+      //     postLocationName: "Lennisheuvel"
+      //   },
+      //   {
+      //     postId: 56,
+      //     postTitle: "iT2 stagair opgesloten",
+      //     postMessage: "Er is een stagair opgesloten om 24/7 te programmeren bij iT2",
+      //     postDate: "10/01/2023",
+      //     postTime: "15:09:05",
+      //     postLatitude: 51.5702828,
+      //     postLongitude: 5.4767145,
+      //     postLocationName: "Sint-oedenrode"
+      //   },
+      //   {
+      //     postId: 32,
+      //     postTitle: "Backflip over trein",
+      //     postMessage: "Een man deed vanmorgen een backflip over de IC naar Zwolle!",
+      //     postDate: "13/01/2023",
+      //     postTime: "13:03:53",
+      //     postLatitude: 51.443290,
+      //     postLongitude: 5.480499,
+      //     postLocationName: "Eindhoven"
+      //   },
+      ],
+      selectedId: -1
+    }
+  },
+  methods: {
+    updateSelectedId(id) {
+      this.selectedId = id;
+    },
+    updatePosts(array){
+      this.posts = array
+    },
+  },
+}
+</script>
+
+<style scoped>
+@media only screen and (min-width: 1201px) {
+  #container {
+    height: 100vh;
+    width: 80vw;
+    margin: 0;
+  }
+
+  #mapContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 90vh;
+    width: 40vw;
+    margin-top: 5vh;
+    margin-right: 5vw;
+    margin-bottom: 5vh;
+    float: right;
+  }
+
+  #filterContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 45vh;
+    width: 25vw;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    float: left;
+    margin-left: 32px;
+    margin-right: 3vw;
+  }
+
+  #miniPostsContainer {
+    height: 100%;
+    width: 96%;
+    overflow-y: auto;
+  }
+
+  #miniPostContainer {
+    background-color: #C39090;
+    border-radius: 20px;
+    height: 7.5vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+    cursor: pointer;
+  }
+
+  #activeMiniPostContainer {
+    background-color: #803F3C;
+    border-radius: 20px;
+    height: 7.5vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+    cursor: pointer;
+  }
+
+  h5 {
+    color: #FFFFFF;
+
+    padding: 10px;
+    margin-right: (100% - 20px);
+    margin-bottom: 0px;
+  }
+
+  h6 {
+    color: #FFFFFF;
+
+    padding-right: 10px;
+    float: right;
+  }
+
+  /* width */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #D9D9D9;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+  }
+
+  #postContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 32vh;
+    width: 25vw;
+    float: left;
+    margin-left: 32px;
+    margin-top: 2.5vh;
+    margin-right: 3vw;
+    position: relative;
+  }
+
+  #postTitle {
+    padding: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 24px;
+    line-height: 36px;
+
+    color: #000000;
+  }
+
+  #postDescription {
+    margin: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+
+    color: #000000;
+  }
+
+  #postDate {
+    margin: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+
+    color: #4e4e4e;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+
+  #noPostTitle {
+    font: 11;
+    padding: 10px;
+  }
+
+  h1 {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 75px;
+    color: #000000;
+    margin-top:32px;
+    float: left;
+    margin-left: 32px;
+    margin-right: 15vw;
+    margin-bottom: 2vh;
+  }
+}
+
+/* Design for mobile layout */
+@media only screen and (max-width: 1200px) {
+  #container {
+    height: 100vh;
+    width: 100%;
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: fixed;
+  }
+
+  #mapContainer {
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 80%;
+    width: 60vw;
+    margin-left: max(12.5vw, 100px);
+    margin-right: max(5vw, 50px);
+  }
+
+  #filterContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 45vh;
+    width: 60vw;
+    margin-left: max(12.5vw, 100px);
+    margin-top: 2.5vh;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  #miniPostsContainer {
+    height: 100%;
+    width: 96%;
+    overflow-y: auto;
+  }
+
+  #miniPostContainer {
+    background-color: #C39090;
+    border-radius: 20px;
+    height: 7.5vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+    cursor: pointer;
+  }
+
+  #activeMiniPostContainer {
+    background-color: #803F3C;
+    border-radius: 20px;
+    height: 7.5vh;
+    margin-left: 1vw;
+    margin-right: 1vw;
+    margin-bottom: 1vh;
+    cursor: pointer;
+  }
+
+  h5 {
+    color: #FFFFFF;
+    font-size: 16px;
+    padding: 10px;
+    margin-right: (100% - 20px);
+    margin-bottom: 0px;
+  }
+
+  h6 {
+    color: #FFFFFF;
+    font-size: 14px;
+    padding-right: 10px;
+    float: right;
+  }
+
+  /* width */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  /* Track */
+  ::-webkit-scrollbar-track {
+    background: #D9D9D9;
+  }
+
+  /* Handle */
+  ::-webkit-scrollbar-thumb {
+    background: #888;
+  }
+
+  #postContainer {
+    background: #FFFFFF;
+    box-shadow: 4px 4px 10px 2px rgba(0, 0, 0, 0.15);
+    border-radius: 25px;
+    height: 32vh;
+    width: 60vw;
+    margin-left: max(12.5vw, 100px);
+    margin-bottom: 2.5vh;
+    margin-top: 2.5vh;
+    position: relative;
+  }
+
+  #postTitle {
+    padding: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 36px;
+
+    color: #000000;
+  }
+
+  #postDescription {
+    margin: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 24px;
+
+    color: #000000;
+  }
+
+  #postDate {
+    margin: 10px;
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 24px;
+
+    color: #4e4e4e;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+
+  #noPostTitle {
+    font: 11;
+    padding: 10px;
+  }
+
+  h1 {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 75px;
+    color: #000000;
+    margin-left: 32px;
+    margin-top: 5vh;
+    margin-bottom: 2vh;
+  }
 }
 </style>

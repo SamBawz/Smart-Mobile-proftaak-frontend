@@ -14,3 +14,16 @@ export default {
     <GetAllPosts />
   </main>
 </template>
+
+<style>
+h1 {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 50px;
+    line-height: 75px;
+    color: #000000;
+    margin-bottom: 2vh;
+  }
+
+</style>
